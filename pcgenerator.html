@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Dream PC | Khalil Edition 🇩🇿</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { 
+            --primary: #10b981; 
+            --primary-hover: #059669;
+            --accent: #ef4444; 
+            --bg-dark: #090d16;
+        }
+        body { 
+            font-family: 'Cairo', 'Poppins', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: #f8fafc; 
+            overflow-x: hidden; 
+        }
+        .glass { 
+            background: rgba(15, 23, 42, 0.65); 
+            backdrop-filter: blur(14px); 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .input-field { 
+            background: rgba(30, 41, 59, 0.7); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 12px; 
+            padding: 12px 16px; 
+            width: 100%; 
+            outline: none; 
+            color: white; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .input-field:focus { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+            background: rgba(30, 41, 59, 0.9);
+        }
+        .khalil-signature { 
+            position: fixed; bottom: 20px; left: 20px; z-index: 1000; 
+            display: flex; align-items: center; gap: 12px; 
+            background: rgba(15, 23, 42, 0.9); padding: 10px 20px; 
+            border-radius: 50px; border: 1px solid rgba(16, 185, 129, 0.3); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3); 
+            font-family: 'Poppins', sans-serif; transition: 0.4s; 
+        }
+        .khalil-signature:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+        [dir="ltr"] .khalil-signature { left: auto; right: 20px; flex-direction: row-reverse; }
+
+        .lang-btn { cursor: pointer; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; transition: 0.3s; border: 1px solid rgba(255,255,255,0.05); background: rgba(30, 41, 59, 0.5); }
+        .lang-btn:hover { border-color: var(--primary); background: rgba(30, 41, 59, 0.8); }
+        .active-lang { background: var(--primary) !important; color: white; border-color: var(--primary); }
+        
+        .fps-glow { text-shadow: 0 0 25px rgba(16, 185, 129, 0.4); }
+        .part-img { width: 55px; height: 55px; object-fit: contain; border-radius: 10px; background: rgba(255,255,255,0.03); padding: 6px; border: 1px solid rgba(255,255,255,0.05); }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090d16; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+
+    <div class="khalil-signature">
+        <span class="text-xs font-medium text-slate-400">designed by <b class="text-white font-bold">khalil</b></span>
+        <span class="text-xl">🇩🇿</span>
+    </div>
+
+    <nav class="p-4 border-b border-slate-800/50 flex flex-wrap justify-between items-center glass sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-bolt text-emerald-500 text-2xl"></i>
+            <h1 class="text-2xl font-black text-white italic tracking-tight">Build Your Dream PC <span class="text-xs text-emerald-500 not-italic font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full">v10.0 ULTRA</span></h1>
+        </div>
+        
+        <div class="flex gap-2 flex-wrap mt-2 lg:mt-0" id="langSwitcher">
+            <button onclick="setLang('ar')" class="lang-btn active-lang" id="btn-ar">العربية</button>
+            <button onclick="setLang('en')" class="lang-btn" id="btn-en">English</button>
+            <button onclick="setLang('fr')" class="lang-btn" id="btn-fr">Français</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <aside class="lg:col-span-4 space-y-6">
+            <section class="glass p-6 sm:p-8 rounded-3xl border border-white/5 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl"></div>
+                
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-3 relative z-10">
+                    <i class="fas fa-sliders text-emerald-500"></i> <span id="txt-settings">الإعدادات</span>
+                </h3>
+                
+                <div class="space-y-5 relative z-10">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider" id="txt-budget-label">الميزانية ($)</label>
+                        <div class="relative">
+                            <i class="fas fa-dollar-sign absolute left-4 top-1/2 -translate-y-1/2 text-emerald-500"></i>
+                            <input type="number" id="budgetInput" value="1200" min="400" max="4000" class="input-field text-2xl font-bold text-emerald-400 pl-10" oninput="validateBudget(this)">
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-1">المجال المسموح: $400 - $4000</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider" id="txt-usage-label">الاستخدام</label>
+                        <select id="usageSelect" class="input-field font-semibold"></select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider" id="txt-game-label">اللعبة المستهدفة</label>
+                        <select id="gameSelect" class="input-field font-semibold"></select>
+                    </div>
+
+                    <button onclick="generateBuild()" class="w-full bg-emerald-600 hover:bg-emerald-500 py-4 rounded-xl font-bold text-white shadow-lg transition-all duration-300 transform hover:translate-y-[-2px] active:scale-95 text-lg mt-2 flex justify-center items-center gap-2" id="txt-btn-generate">
+                        <span>توليد الآن</span> <i class="fas fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+            </section>
+
+            <div id="statusWidget" class="glass p-5 rounded-2xl border border-white/5 space-y-3 hidden">
+                <h4 class="text-xs font-bold text-slate-400 uppercase">حالة النظام الذكي</h4>
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-300"><i class="fas fa-check-circle text-emerald-500 mr-1"></i> التوافقية:</span>
+                    <span class="text-emerald-400 font-bold" id="compatStatus">متوافق 100%</span>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-300"><i class="fas fa-bolt text-amber-500 mr-1"></i> مزود الطاقة المطلوب:</span>
+                    <span class="text-white font-bold" id="psuCalc">0W</span>
+                </div>
+            </div>
+        </aside>
+
+        <section class="lg:col-span-8 space-y-6">
+            <div id="resultsArea" class="hidden space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass p-6 rounded-3xl text-center flex flex-col justify-center border border-white/5 relative overflow-hidden group">
+                        <div class="absolute -top-10 -left-10 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl group-hover:scale-150 transition-all duration-700"></div>
+                        <p class="text-slate-400 text-xs font-bold uppercase tracking-wider relative z-10" id="txt-fps-label">الأداء المتوقع</p>
+                        <p class="text-7xl font-black text-emerald-400 fps-glow my-3 relative z-10" id="fpsDisplay">0</p>
+                        <p class="text-[11px] text-slate-500 relative z-10">FPS @ 1080p Ultra Settings</p>
+                    </div>
+                    
+                    <div class="glass rounded-3xl overflow-hidden relative group h-52 border border-white/5">
+                        <img id="pcImage" src="" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-start">
+                            <span class="text-xs font-bold text-emerald-400 uppercase">مظهر مقترح</span>
+                            <h4 class="text-white font-bold" id="tierName">الفئة الاحترافية</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass rounded-3xl overflow-hidden border border-white/5">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-start text-sm">
+                            <thead class="bg-slate-800/50 text-emerald-400 font-bold">
+                                <tr>
+                                    <th class="p-4 text-start" id="txt-th-part">القطعة</th>
+                                    <th class="p-4 text-center">المعاينة</th>
+                                    <th class="p-4 text-start" id="txt-th-model">الموديل</th>
+                                    <th class="p-4 text-end" id="txt-th-price">السعر</th>
+                                </tr>
+                            </thead>
+                            <tbody id="partsBody" class="divide-y divide-slate-800/50"></tbody>
+                            <tfoot class="bg-emerald-900/10">
+                                <tr>
+                                    <td colspan="3" class="p-5 text-base font-bold text-white text-start" id="txt-total-label">السعر النهائي التقريبي</td>
+                                    <td class="p-5 text-end font-black text-2xl text-emerald-400" id="totalDisplay">$0</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="emptyState" class="glass p-20 rounded-3xl text-center border-dashed border-2 border-slate-700/50 group transition-all duration-500 hover:border-emerald-500/30">
+                <div class="w-20 h-20 bg-slate-800/50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-500">
+                    <i class="fas fa-desktop text-3xl text-slate-600 group-hover:text-emerald-500 transition-colors"></i>
+                </div>
+                <p class="text-slate-400 text-lg font-bold mb-2" id="txt-placeholder">ابدأ ببناء حاسوب أحلامك الآن...</p>
+                <p class="text-slate-600 text-sm">أدخل ميزانيتك في القائمة الجانبية واضغط على "توليد"</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const i18n = {
+            ar: { dir: "rtl", settings: "الإعدادات", budget: "الميزانية ($)", usage: "نوع الاستخدام", game: "اللعبة المستهدفة", generate: "توليد التجميعة", fps: "الأداء المتوقع", part: "القطعة", model: "الموديل", price: "السعر", total: "التكلفة الكلية", placeholder: "ابدأ ببناء حاسوب أحلامك الآن...", usages: ["ألعاب (أداء فائق)", "صناعة محتوى (مونتاج)", "تطوير ودراسة"], games: ["وار زون", "سايبر بانك", "فورتنايت", "فالورانت"], parts: ["المعالج (CPU)", "كرت الشاشة (GPU)", "اللوحة الأم (Motherboard)", "الرامات (RAM)", "التخزين (Storage)", "مزود الطاقة (PSU)", "الصندوق (Case)"] },
+            en: { dir: "ltr", settings: "Settings", budget: "Budget ($)", usage: "Usage Type", game: "Target Game", generate: "Generate PC Build", fps: "Estimated FPS", part: "Component", model: "Model", price: "Price", total: "Total Cost", placeholder: "Start building your dream PC...", usages: ["High-FPS Gaming", "Content Creation", "Coding & Study"], games: ["Warzone", "Cyberpunk", "Fortnite", "Valorant"], parts: ["CPU", "GPU", "Motherboard", "RAM", "Storage", "PSU", "Case"] },
+            fr: { dir: "ltr", settings: "Paramètres", budget: "Budget ($)", usage: "Usage", game: "Jeu Cible", generate: "Generer la config", fps: "FPS Estimé", part: "Composant", model: "Modèle", price: "Prix", total: "Total", placeholder: "Commencez à créer votre PC...", usages: ["Gaming Ultra", "Création Contenu", "Études & Dev"], games: ["Warzone", "Cyberpunk", "Fortnite", "Valorant"], parts: ["Processeur", "Carte Graphique", "Carte Mère", "RAM", "Stockage", "Alimentation", "Boîtier"] }
+        };
+
+        const db = {
+            cpus: [
+                {n:"Intel Core i3-12100F", p:95, s:"LGA1700", w:65, i:"https://placehold.co/100x100/1e293b/fff?text=i3+12th"},
+                {n:"AMD Ryzen 5 5600", p:135, s:"AM4", w:65, i:"https://placehold.co/100x100/1e293b/fff?text=R5+5600"},
+                {n:"Intel Core i5-12400F", p:140, s:"LGA1700", w:65, i:"https://placehold.co/100x100/1e293b/fff?text=i5+12th"},
+                {n:"AMD Ryzen 5 7500F", p:180, s:"AM5", w:65, i:"https://placehold.co/100x100/1e293b/fff?text=R5+AM5"},
+                {n:"Intel Core i5-13600K", p:300, s:"LGA1700", w:125, i:"https://placehold.co/100x100/1e293b/fff?text=i5+13th"},
+                {n:"AMD Ryzen 7 7800X3D", p:450, s:"AM5", w:120, i:"https://placehold.co/100x100/1e293b/fff?text=7800X3D"}
+            ],
+            gpus: [
+                {n:"AMD RX 6600 8GB", p:210, w:140, fps:100, i:"https://placehold.co/100x100/1e293b/fff?text=RX6600"},
+                {n:"NVIDIA RTX 4060 8GB", p:299, w:115, fps:130, i:"https://placehold.co/100x100/1e293b/fff?text=RTX4060"},
+                {n:"AMD RX 7700 XT 12GB", p:420, w:245, fps:170, i:"https://placehold.co/100x100/1e293b/fff?text=RX7700"},
+                {n:"NVIDIA RTX 4070 Super", p:599, w:220, fps:220, i:"https://placehold.co/100x100/1e293b/fff?text=4070S"},
+                {n:"NVIDIA RTX 4090 24GB", p:1800, w:450, fps:360, i:"https://placehold.co/100x100/1e293b/fff?text=RTX4090"}
+            ],
+            mobos: [
+                {n:"Gigabyte H610M (Intel)", p:80, s:"LGA1700", i:"https://placehold.co/100x100/1e293b/fff?text=H610"},
+                {n:"MSI B450M PRO (AMD)", p:85, s:"AM4", i:"https://placehold.co/100x100/1e293b/fff?text=B450"},
+                {n:"ASUS Prime B760M (Intel)", p:120, s:"LGA1700", i:"https://placehold.co/100x100/1e293b/fff?text=B760"},
+                {n:"Gigabyte B650M DS3H (AMD)", p:150, s:"AM5", i:"https://placehold.co/100x100/1e293b/fff?text=B650"},
+                {n:"MSI MEG X670E (AMD)", p:400, s:"AM5", i:"https://placehold.co/100x100/1e293b/fff?text=X670E"}
+            ],
+            rams: [
+                {n:"16GB DDR4 3200MHz", p:40, i:"https://placehold.co/100x100/1e293b/fff?text=16G+D4"},
+                {n:"32GB DDR5 6000MHz CL30", p:110, i:"https://placehold.co/100x100/1e293b/fff?text=32G+D5"}
+            ],
+            ssds: [
+                {n:"500GB NVMe M.2 Gen3", p:35, i:"https://placehold.co/100x100/1e293b/fff?text=500G"},
+                {n:"1TB NVMe M.2 Gen4", p:75, i:"https://placehold.co/100x100/1e293b/fff?text=1TB"}
+            ],
+            psus: [
+                {n:"550W 80+ Bronze", p:55, w:550, i:"https://placehold.co/100x100/1e293b/fff?text=550W"},
+                {n:"750W 80+ Gold", p:110, w:750, i:"https://placehold.co/100x100/1e293b/fff?text=750W"},
+                {n:"850W 80+ Gold ATX 3.0", p:130, w:850, i:"https://placehold.co/100x100/1e293b/fff?text=850W"}
+            ],
+            cases: [
+                {n:"Office Case", p:45, i:"https://placehold.co/100x100/1e293b/fff?text=Office+Case"},
+                {n:"Gaming RGB Case", p:70, i:"https://placehold.co/100x100/1e293b/fff?text=RGB+Case"}
+            ]
+        };
+
+        let currentLang = 'ar';
+
+        function setLang(lang) {
+            currentLang = lang;
+            const data = i18n[lang];
+            document.documentElement.dir = data.dir;
+            
+            // Correction for Mapping translation IDs correctly to avoid "undefined"
+            const mapping = {
+                'settings': 'settings',
+                'budget-label': 'budget',
+                'usage-label': 'usage',
+                'game-label': 'game',
+                'fps-label': 'fps',
+                'th-part': 'part',
+                'th-model': 'model',
+                'th-price': 'price',
+                'placeholder': 'placeholder',
+                'total-label': 'total'
+            };
+            
+            for (const [id, key] of Object.entries(mapping)) {
+                const el = document.getElementById(`txt-${id}`);
+                if (el) el.innerText = data[key];
+            }
+            
+            document.getElementById('txt-btn-generate').querySelector('span').innerText = data.generate;
+
+            const fillSelect = (elId, array) => {
+                const el = document.getElementById(elId);
+                el.innerHTML = array.map((u, i) => `<option value="${i}">${u}</option>`).join('');
+            };
+            
+            fillSelect('usageSelect', data.usages);
+            fillSelect('gameSelect', data.games);
+
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active-lang'));
+            document.getElementById(`btn-${lang}`).classList.add('active-lang');
+        }
+
+        function validateBudget(input) {
+            if (input.value > 4000) input.value = 4000;
+        }
+
+        function generateBuild() {
+            const budget = parseFloat(document.getElementById('budgetInput').value);
+            if (budget < 400) { alert("الميزانية منخفضة جداً! أقل مبلغ هو 400$"); return; }
+
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultsArea').classList.remove('hidden');
+            document.getElementById('statusWidget').classList.remove('hidden');
+
+            const usageIdx = document.getElementById('usageSelect').value;
+            let ratios = [0.20, 0.35, 0.12, 0.08, 0.08, 0.10, 0.07]; 
+            if (usageIdx == 1) ratios = [0.28, 0.25, 0.14, 0.13, 0.10, 0.05, 0.05]; 
+            if (usageIdx == 2) ratios = [0.35, 0.10, 0.15, 0.15, 0.10, 0.08, 0.07]; 
+
+            const getPart = (list, target) => list.reduce((prev, curr) => Math.abs(curr.p - target) < Math.abs(prev.p - target) ? curr : prev);
+
+            const selectedCPU = getPart(db.cpus, budget * ratios[0]);
+            const compatibleMobos = db.mobos.filter(m => m.s === selectedCPU.s);
+            const selectedMobo = getPart(compatibleMobos, budget * ratios[2]);
+            const selectedGPU = getPart(db.gpus, budget * ratios[1]);
+
+            let ramOptions = db.rams;
+            if (selectedCPU.s === "AM5") ramOptions = db.rams.filter(r => r.n.includes("DDR5"));
+            const selectedRAM = getPart(ramOptions, budget * ratios[3]);
+
+            const selectedSSD = getPart(db.ssds, budget * ratios[4]);
+            const selectedCase = getPart(db.cases, budget * ratios[6]);
+
+            const requiredWatts = selectedCPU.w + selectedGPU.w + 150;
+            const compatiblePSUs = db.psus.filter(p => p.w >= requiredWatts);
+            const selectedPSU = compatiblePSUs.length > 0 ? compatiblePSUs[0] : db.psus[db.psus.length - 1];
+
+            const finalBuild = [selectedCPU, selectedGPU, selectedMobo, selectedRAM, selectedSSD, selectedPSU, selectedCase];
+            
+            const body = document.getElementById('partsBody');
+            body.innerHTML = "";
+            let total = 0;
+            
+            finalBuild.forEach((item, i) => {
+                total += item.p;
+                body.innerHTML += `
+                    <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="p-4 font-bold text-white text-start">${i18n[currentLang].parts[i]}</td>
+                        <td class="p-4 flex justify-center"><img src="${item.i}" alt="${item.n}" class="part-img"></td>
+                        <td class="p-4 text-slate-300 font-medium text-start">${item.n}</td>
+                        <td class="p-4 text-end font-bold text-emerald-400">$${item.p}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('totalDisplay').innerText = "$" + total.toLocaleString();
+            document.getElementById('psuCalc').innerText = requiredWatts + "W";
+            
+            const gameIdx = document.getElementById('gameSelect').value;
+            const gameMultipliers = [1.0, 0.6, 1.8, 2.5]; 
+            let finalFps = Math.round(selectedGPU.fps * gameMultipliers[gameIdx]);
+            document.getElementById('fpsDisplay').innerText = finalFps;
+
+            const imgTier = budget < 1000 ? "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=600" : (budget < 2000 ? "https://images.unsplash.com/photo-1547082299-de196ea013d6?w=600" : "https://images.unsplash.com/photo-1614214605359-9386ccc68dec?w=600");
+            document.getElementById('pcImage').src = imgTier;
+            
+            const tierNameEl = document.getElementById('tierName');
+            if (budget < 1000) tierNameEl.innerText = "الفئة الاقتصادية (Budget)";
+            else if (budget < 2000) tierNameEl.innerText = "الفئة الاحترافية (Mid-Tier)";
+            else tierNameEl.innerText = "الفئة الخارقة (High-End)";
+
+            window.scrollTo({ top: document.getElementById('resultsArea').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        setLang('ar');
+    </script>
+</body>
+</html>
